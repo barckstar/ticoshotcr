@@ -17,6 +17,7 @@ import {
   jsonLdPreguntas,
 } from "@/shared/lib/jsonLd";
 import { preguntas } from "@/features/faq/components/Faq";
+import { hayResenasVisibles } from "@/features/resenas/components/Resenas";
 import { CarritoUI } from "./CarritoUI";
 import "./globals.css";
 
@@ -198,7 +199,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <BarraSocial />
           {children}
-          <Footer />
+          <Footer ocultar={hayResenasVisibles ? [] : ["#resenas"]} />
           <CarritoUI />
 
           {/*

@@ -22,8 +22,8 @@ reglas que mandan sobre todo lo demás:
    | Falta | Qué hace el sitio |
    |---|---|
    | Precio (`null`) | "Consultar precio"; el carrito dice "A confirmar"; el mensaje sale sin monto; el JSON-LD omite `offers` |
-   | Reseña (`fuente: "pendiente"`) | Aviso rojo "Sección pendiente — no publicar así" |
-   | Hito (`confirmado: false`) | Atenuado, con etiqueta "Por confirmar con el cliente" |
+   | Reseña (`fuente: "pendiente"`) | Aviso rojo "Sección pendiente — no publicar así"; **publicado, se esconde** (y la sección, si no queda ninguna) |
+   | Hito (`confirmado: false`) | Atenuado, con etiqueta "Por confirmar con el cliente"; **publicado, se esconde** |
    | `google.cid` (`null`) | El mapa cae en búsqueda por nombre, no en la ficha de otro |
 
    **Un dato de relleno se ve idéntico a uno real.** Nadie se acuerda después de
@@ -610,10 +610,13 @@ npm run lint
 
 ## Estado
 
-Build ✓ · 76 pruebas ✓ · lint ✓ · cero violaciones de arquitectura.
+Build ✓ · 80 pruebas ✓ · lint ✓ · cero violaciones de arquitectura.
 
-**No publicar todavía:** faltan precios, reseñas reales y datos del negocio.
-Ver `PENDIENTE.md`.
+**Se publica en cuanto esté el dominio propio** (decisión del dueño, dic.
+2026): `negocio.publicado` → `true` después de fijar `NEXT_PUBLIC_SITIO_URL`.
+Al publicar, las reseñas `pendiente` y los hitos sin confirmar se esconden
+solos (`shared/lib/publicable.ts`) — nunca se rellenan. Paso a paso en
+`PENDIENTE.md` §5.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -7,7 +7,7 @@ import { Kits } from "@/features/kits/components/Kits";
 import { Ritual } from "@/features/ritual/components/Ritual";
 import { Historia } from "@/features/historia/components/Historia";
 import { Eventos } from "@/features/eventos/components/Eventos";
-import { Resenas } from "@/features/resenas/components/Resenas";
+import { Resenas, hayResenasVisibles } from "@/features/resenas/components/Resenas";
 import { Entrega } from "@/features/entrega/components/Entrega";
 import { Faq } from "@/features/faq/components/Faq";
 import { Playa, UnionSeccion } from "@/shared/components/ui/UnionSeccion";
@@ -65,9 +65,15 @@ export default function Inicio() {
       <Historia />
       <Eventos servicio={servicio} />
 
-      <UnionSeccion de="crema" a="arena" />
-      <Resenas />
-      <UnionSeccion de="arena" a="crema" />
+      {/* Sin reseñas que mostrar no hay seccion arena, y sin ella las dos
+          olas quedarian cosiendo crema con crema. */}
+      {hayResenasVisibles && (
+        <>
+          <UnionSeccion de="crema" a="arena" />
+          <Resenas />
+          <UnionSeccion de="arena" a="crema" />
+        </>
+      )}
 
       <Entrega />
       <Faq />

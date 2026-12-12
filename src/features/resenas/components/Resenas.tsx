@@ -3,6 +3,7 @@ import { Seccion } from "@/shared/components/ui/Seccion";
 import { Tarjeta } from "@/shared/components/ui/Tarjeta";
 import { RevelarCascada, ItemCascada } from "@/shared/components/ui/Revelar";
 import { negocio } from "@/shared/config/negocio";
+import { publicables } from "@/shared/lib/publicable";
 import crudo from "../data/resenas.json";
 
 /**
@@ -35,7 +36,17 @@ const ResenaSchema = z.object({
   texto: z.string().min(1),
 });
 
-const resenas = z.array(ResenaSchema).min(1).parse(crudo);
+const todas = z.array(ResenaSchema).min(1).parse(crudo);
+
+/**
+ * Lo que de verdad se pinta. Publicado el sitio, los marcadores `pendiente`
+ * se caen solos; si no queda ninguna real, la seccion entera desaparece —y
+ * su enlace del pie con ella— en vez de ensenar un hueco o rellenarlo.
+ */
+const resenas = publicables(todas, negocio.publicado, (r) => r.fuente !== "pendiente");
+
+/** `app/` lo lee para quitar las costuras de ola y el enlace del pie. */
+export const hayResenasVisibles = resenas.length > 0;
 
 const etiquetaFuente: Record<string, string> = {
   instagram: "Comentario en Instagram",
@@ -59,6 +70,8 @@ function Estrellas() {
 }
 
 export function Resenas() {
+  if (!hayResenasVisibles) return null;
+
   const todasPendientes = resenas.every((r) => r.fuente === "pendiente");
 
   return (

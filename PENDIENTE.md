@@ -1,8 +1,8 @@
 # PENDIENTE — lo que falta antes de publicar
 
-> **Este sitio NO se puede publicar todavía.** No por fallos: porque le faltan
-> datos del cliente, y el sitio está construido para que eso se note en vez de
-> taparse con relleno.
+> **Se abre a Google el día del dominio propio** — paso a paso en §5. Lo que
+> falta abajo no lo bloquea: al publicar, los marcadores se esconden solos y
+> nada se rellena. Pero cada punto que se complete suma.
 
 ---
 
@@ -157,16 +157,43 @@ eso, el fragmento que sale en los resultados se queda con esos marcadores
 Y si mañana compran un dominio propio, el `.vercel.app` ya indexado compite con
 el nuevo como contenido duplicado.
 
-**Se abre poniéndolo en `true`** cuando estén los precios y las reseñas reales.
+**Decisión del dueño (dic. 2026): se abre en cuanto esté el dominio propio**,
+sin esperar precios ni reseñas. Para eso, al publicar el sitio **se limpia
+solo** (`shared/lib/publicable.ts`, con pruebas):
+
+- las reseñas `pendiente` desaparecen; si no queda ninguna real, la sección
+  entera, sus dos olas y el enlace "Reseñas" del pie desaparecen con ella;
+- los hitos `confirmado: false` desaparecen de la línea de tiempo;
+- "Consultar precio" se queda: es verdad y es como vende mucha gente.
+
+Nada se rellena. En cuanto se agregue una reseña real al JSON, la sección
+vuelve sola.
+
 Compartir por WhatsApp funciona igual con la bandera apagada: Open Graph no
 depende de ella.
 
+### Paso a paso el día del dominio — en este orden
 
+El orden importa: si se abre a Google **antes** de fijar el dominio, Google
+indexa el `.vercel.app` y después hay que pelear el duplicado.
 
-- [ ] **`NEXT_PUBLIC_SITIO_URL`** en Vercel, con el dominio real. Sin ella cae
-      en `https://ticoshot.vercel.app`, que sirve para la muestra pero deja el
-      sitemap, el JSON-LD y los enlaces de compartir apuntando al lugar
-      equivocado.
+1. [ ] **Vercel → proyecto → Settings → Domains**: agregar el dominio (con y
+       sin `www`, uno redirigiendo al otro) y poner los DNS que pide Vercel.
+       Esperar a que diga *Valid Configuration*.
+2. [ ] **Vercel → Settings → Environment Variables**, en *Production*:
+       `NEXT_PUBLIC_SITIO_URL=https://eldominio.com` — **con `https://`**, si
+       no se descarta (ver `shared/config/sitio.ts`). De ahí salen el canonical,
+       el sitemap, el JSON-LD y la imagen de compartir.
+3. [ ] **Redeploy** y abrir `https://eldominio.com/sitemap.xml`: tiene que
+       salir el dominio nuevo, no el `.vercel.app`.
+4. [ ] `negocio.publicado` → **`true`** en `src/shared/config/negocio.ts`,
+       commit a main. Abrir `/robots.txt`: tiene que decir `Allow: /` y traer
+       el `Sitemap:`.
+5. [ ] **Google Search Console**: verificar el dominio (registro TXT en el
+       DNS), enviar `sitemap.xml` y pedir indexación de `/`.
+6. [ ] **Ficha de Google Business** con el teléfono 7133 6880 y el dominio;
+       el `cid` que dé va a `negocio.google.cid`.
+7. [ ] **El dominio en la bio** de Instagram y Facebook.
 - [ ] Auditar **Lighthouse sobre el build de producción**, nunca sobre el dev
       server. Objetivo: >95 en las cuatro categorías.
 

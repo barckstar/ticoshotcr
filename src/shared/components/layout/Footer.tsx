@@ -18,7 +18,12 @@ const secciones = [
   { href: "#preguntas", texto: "Preguntas" },
 ] as const;
 
-export function Footer() {
+/**
+ * `ocultar`: anclas de secciones que hoy no se pintan. Lo decide `app/`, que
+ * es quien sabe que secciones hay — `shared/` no puede preguntarselo a una
+ * feature. Sin esto el pie enlazaria a una seccion que no existe.
+ */
+export function Footer({ ocultar = [] }: { ocultar?: readonly string[] }) {
   const anos = new Date().getFullYear() - negocio.desde;
 
   return (
@@ -54,7 +59,7 @@ export function Footer() {
                 El sitio
               </h2>
               <ul className="mt-4 space-y-2.5">
-                {secciones.map(({ href, texto }) => (
+                {secciones.filter(({ href }) => !ocultar.includes(href)).map(({ href, texto }) => (
                   <li key={href}>
                     <a
                       href={href}

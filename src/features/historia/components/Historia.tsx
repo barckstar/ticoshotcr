@@ -3,6 +3,7 @@ import { Seccion } from "@/shared/components/ui/Seccion";
 import { Logo } from "@/shared/components/ui/Logo";
 import { Revelar } from "@/shared/components/ui/Revelar";
 import { negocio } from "@/shared/config/negocio";
+import { publicables } from "@/shared/lib/publicable";
 import crudo from "../data/hitos.json";
 
 /**
@@ -26,7 +27,16 @@ const HitoSchema = z.object({
   confirmado: z.boolean(),
 });
 
-const hitos = z.array(HitoSchema).min(1).parse(crudo);
+/*
+  Publicado el sitio, los hitos sin confirmar se caen solos: la etiqueta "Por
+  confirmar con el cliente" es para el cliente, no para quien compra. La linea
+  sigue teniendo sentido con los que quedan (nace en 2020 / hoy).
+*/
+const hitos = publicables(
+  z.array(HitoSchema).min(1).parse(crudo),
+  negocio.publicado,
+  (h) => h.confirmado,
+);
 
 export function Historia() {
   const anos = new Date().getFullYear() - negocio.desde;
