@@ -9,7 +9,7 @@ es.**
 
 ## ESTE NEGOCIO SÍ EXISTE
 
-Teléfono real **8943 9595**, [Instagram](https://www.instagram.com/ticoshotcr/)
+Teléfono real **7133 6880** (cambió en dic. 2026; la etiqueta impresa aún trae el viejo, 8943 9595), [Instagram](https://www.instagram.com/ticoshotcr/)
 y [Facebook](https://www.facebook.com/ticoshotcr/) reales. De ahí salen las dos
 reglas que mandan sobre todo lo demás:
 

@@ -110,7 +110,7 @@ export const metadata: Metadata = {
   /*
     `telephone: false` apaga que iOS convierta CUALQUIER numero del texto en un
     enlace de llamada. El telefono del sitio ya es un enlace de WhatsApp puesto
-    a mano; sin esto, Safari tambien subraya el "8943 9595" del pie y las
+    a mano; sin esto, Safari tambien subraya el "7133 6880" del pie y las
     cantidades de las preguntas frecuentes, y se ve como si el sitio tuviera
     enlaces rotos por todos lados.
   */

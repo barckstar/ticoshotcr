@@ -32,9 +32,13 @@ export const negocio = {
   /** Desde cuando. Sale de la etiqueta: "Hecho con amor desde el 2020". */
   desde: 2020,
 
-  /** Confirmado: esta impreso en la etiqueta de las tres botellas. */
-  whatsapp: "50689439595",
-  whatsappVisible: "8943 9595",
+  /**
+   * Confirmado por el cliente en diciembre de 2026: CAMBIO de numero.
+   * La etiqueta de las botellas (y por tanto las fotos) todavia trae el viejo,
+   * 8943 9595; el que manda es este.
+   */
+  whatsapp: "50671336880",
+  whatsappVisible: "7133 6880",
 
   /**
    * FALSE: este es un cliente real. Con esto `construirMensaje` arma el pedido
