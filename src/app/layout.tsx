@@ -42,13 +42,17 @@ const sans = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO_URL),
   title: {
-    default: `${negocio.nombre} | Chiliguaro, Miguelito y Sangría en ${negocio.ciudad}`,
+    default: `Chiliguaro artesanal en litro | ${negocio.nombre} Costa Rica`,
     template: `%s | ${negocio.nombre}`,
   },
-  description: `Litros de chiliguaro, miguelito y sangría 100% artesanales, hechos en ${negocio.ciudad} de ${negocio.provincia} desde el ${negocio.desde}. Pedí por WhatsApp al ${negocio.whatsappVisible}.`,
+  description: `Chiliguaro artesanal en litro, con tomate, limón, chile y deliciosas especias. También Miguelito y Sangría. Hecho en ${negocio.ciudad}, Costa Rica. Pedí por WhatsApp.`,
   keywords: [
+    "chiliguaro",
+    "chiliguaro Costa Rica",
+    "chiliguaro artesanal",
+    "chiliguaro por litro",
+    "comprar chiliguaro",
     "chiliguaro San Ramón",
-    "chiliguaro artesanal Costa Rica",
     "miguelito Costa Rica",
     "sangría artesanal Alajuela",
     "licores para fiestas San Ramón",
@@ -73,7 +77,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CR",
     siteName: negocio.nombre,
-    title: `${negocio.nombre} | 100% artesanal`,
+    title: `${negocio.nombre} | Chiliguaro artesanal de Costa Rica`,
     description: `Chiliguaro, Miguelito y Sangría en litro. Desde ${negocio.ciudad}, ${negocio.provincia}. Pedí por WhatsApp.`,
     url: "/",
     images: [
@@ -88,7 +92,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${negocio.nombre} | 100% artesanal`,
+    title: `${negocio.nombre} | Chiliguaro artesanal de Costa Rica`,
     description: `Chiliguaro, Miguelito y Sangría en litro. Pedí por WhatsApp.`,
     images: ["/marca/og-logo.jpg"],
   },

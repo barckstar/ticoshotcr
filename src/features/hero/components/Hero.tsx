@@ -78,11 +78,17 @@ export function Hero({ productos }: { productos: Producto[] }) {
               titulo={`${negocio.nombre}, 100% artesanal`}
             />
 
-            <p className="mt-5 text-balance text-sm font-medium leading-relaxed text-texto">
-              Litros de chiliguaro, miguelito y sangría.
+            {/*
+              EL h1 DE LA PAGINA. Antes no habia ninguno fuera de la puerta de
+              edad, asi que para Google el titular del sitio era "¿Tenés 18
+              años o más?". Es el mismo texto de siempre, con el peso de h1:
+              lo que importa es que diga chiliguaro.
+            */}
+            <h1 className="mt-5 text-balance text-sm font-medium leading-relaxed text-texto">
+              Litros de chiliguaro artesanal, miguelito y sangría.
               <br />
               Hechos con amor en {negocio.ciudad} desde el {negocio.desde}.
-            </p>
+            </h1>
 
             <div className="mt-6 flex flex-col gap-2.5">
               {/* El boton que pidio el cliente. Baja al catalogo, que es

@@ -38,12 +38,17 @@ export function PuertaEdad() {
         <div className="w-full max-w-md rounded-3xl bg-superficie p-8 text-center shadow-2xl sm:p-10">
           <Logo className="mx-auto h-20 w-auto text-acento" titulo={null} />
 
-          <h1
+          {/*
+            h2 Y NO h1: la puerta va en el HTML de todas las cargas, y un h1
+            aqui le dice a Google que el tema de la pagina es la edad. El h1
+            es del hero, que es donde dice chiliguaro.
+          */}
+          <h2
             id="puerta-edad-titulo"
             className="mt-6 font-display text-2xl font-bold uppercase tracking-tight text-texto"
           >
             ¿Tenés {negocio.edadMinima} años o más?
-          </h1>
+          </h2>
 
           <p className="mt-3 text-sm leading-relaxed text-texto-suave">
             {negocio.nombre} vende bebidas con alcohol. En Costa Rica la venta a
