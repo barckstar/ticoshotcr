@@ -174,19 +174,21 @@ depende de ella.
 
 ### Paso a paso el día del dominio — en este orden
 
+**1–4 hechos el 2026-12-13** con `ticoshot.com` (Squarespace → A `@` 216.198.79.1 y CNAME `www` al de Vercel; `www` y `http` redirigen con 308 al dominio sin `www`). `NEXT_PUBLIC_SITIO_URL` estaba como *Secret* y Vercel no deja editar una `NEXT_PUBLIC_` así: se borró y se creó como *Config*. Squarespace pide el código 2FA para cambiar el DNS (también para el TXT de Search Console).
+
 El orden importa: si se abre a Google **antes** de fijar el dominio, Google
 indexa el `.vercel.app` y después hay que pelear el duplicado.
 
-1. [ ] **Vercel → proyecto → Settings → Domains**: agregar el dominio (con y
+1. [x] **Vercel → proyecto → Settings → Domains**: agregar el dominio (con y
        sin `www`, uno redirigiendo al otro) y poner los DNS que pide Vercel.
        Esperar a que diga *Valid Configuration*.
-2. [ ] **Vercel → Settings → Environment Variables**, en *Production*:
+2. [x] **Vercel → Settings → Environment Variables**, en *Production*:
        `NEXT_PUBLIC_SITIO_URL=https://eldominio.com` — **con `https://`**, si
        no se descarta (ver `shared/config/sitio.ts`). De ahí salen el canonical,
        el sitemap, el JSON-LD y la imagen de compartir.
-3. [ ] **Redeploy** y abrir `https://eldominio.com/sitemap.xml`: tiene que
+3. [x] **Redeploy** y abrir `https://eldominio.com/sitemap.xml`: tiene que
        salir el dominio nuevo, no el `.vercel.app`.
-4. [ ] `negocio.publicado` → **`true`** en `src/shared/config/negocio.ts`,
+4. [x] `negocio.publicado` → **`true`** en `src/shared/config/negocio.ts`,
        commit a main. Abrir `/robots.txt`: tiene que decir `Allow: /` y traer
        el `Sitemap:`.
 5. [ ] **Google Search Console**: verificar el dominio (registro TXT en el

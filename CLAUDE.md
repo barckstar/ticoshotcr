@@ -536,7 +536,7 @@ Ahora vive en un solo sitio, `shared/config/sitio.ts`, y resuelve en orden:
 
 ## SEO y metadatos
 
-- **`negocio.publicado` decide si Google puede indexar.** En `false` el sitio
+- **`negocio.publicado` decide si Google puede indexar.** Está en `true` desde el 2026-12-13 (dominio ticoshot.com). En `false` el sitio
   manda `noindex` y el `robots.txt` bloquea a los **buscadores**. Está así
   porque el sitio todavía enseña "Consultar precio" y un aviso de "no publicar
   así": indexar eso deja el fragmento de resultados con los marcadores durante
@@ -612,7 +612,7 @@ npm run lint
 
 Build ✓ · 80 pruebas ✓ · lint ✓ · cero violaciones de arquitectura.
 
-**Se publica en cuanto esté el dominio propio** (decisión del dueño, dic.
+**Publicado el 2026-12-13 en https://ticoshot.com** (decisión del dueño, dic.
 2026): `negocio.publicado` → `true` después de fijar `NEXT_PUBLIC_SITIO_URL`.
 Al publicar, las reseñas `pendiente` y los hitos sin confirmar se esconden
 solos (`shared/lib/publicable.ts`) — nunca se rellenan. Paso a paso en

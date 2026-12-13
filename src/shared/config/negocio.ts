@@ -137,13 +137,13 @@ export const negocio = {
    * sigue pudiendo abrir y compartir por WhatsApp con normalidad — Open Graph
    * no depende de esto.
    *
-   * SE PONE EN `true` CUANDO ESTE EL DOMINIO PROPIO, no antes (decision del
-   * dueno, dic. 2026). No hace falta esperar precios ni resenas: al publicar,
-   * los marcadores se esconden solos (`shared/lib/publicable.ts`). Antes del
-   * dominio no, porque Google indexaria el .vercel.app. Paso a paso en
-   * PENDIENTE.md, seccion 5.
+   * En `true` desde el 2026-12-13, el dia del dominio propio ticoshot.com
+   * (decision del dueno, dic. 2026). No hizo falta esperar precios ni resenas:
+   * al publicar, los marcadores se esconden solos (`shared/lib/publicable.ts`).
+   * Antes del dominio no, porque Google indexaria el .vercel.app. Paso a paso
+   * en PENDIENTE.md, seccion 5.
    */
-  publicado: false,
+  publicado: true,
 } as const;
 
 /** Construye el enlace de WhatsApp con un mensaje opcional ya codificado. */
