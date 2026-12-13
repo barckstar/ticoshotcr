@@ -43,11 +43,14 @@ const sans = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO_URL),
   title: {
-    default: `Chiliguaro artesanal en litro | ${negocio.nombre} Costa Rica`,
+    default: `Licores artesanales en litro | ${negocio.nombre} Costa Rica`,
     template: `%s | ${negocio.nombre}`,
   },
-  description: `Chiliguaro artesanal en litro, con tomate, limón, chile y deliciosas especias. También Miguelito y Sangría. Hecho en ${negocio.ciudad}, Costa Rica. Pedí por WhatsApp.`,
+  description: `Licores artesanales en litro, hechos a mano en ${negocio.ciudad}, Costa Rica, desde el ${negocio.desde}: chiliguaro con deliciosas especias, miguelito y sangría. Pedí por WhatsApp.`,
   keywords: [
+    "licores artesanales",
+    "licores artesanales Costa Rica",
+    "licor artesanal",
     "chiliguaro",
     "chiliguaro Costa Rica",
     "chiliguaro artesanal",
@@ -78,7 +81,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CR",
     siteName: negocio.nombre,
-    title: `${negocio.nombre} | Chiliguaro artesanal de Costa Rica`,
+    title: `${negocio.nombre} | Licores artesanales de Costa Rica`,
     description: `Chiliguaro, Miguelito y Sangría en litro. Desde ${negocio.ciudad}, ${negocio.provincia}. Pedí por WhatsApp.`,
     url: "/",
     images: [
@@ -93,7 +96,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${negocio.nombre} | Chiliguaro artesanal de Costa Rica`,
+    title: `${negocio.nombre} | Licores artesanales de Costa Rica`,
     description: `Chiliguaro, Miguelito y Sangría en litro. Pedí por WhatsApp.`,
     images: ["/marca/og-logo.jpg"],
   },

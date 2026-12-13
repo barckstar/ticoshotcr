@@ -53,9 +53,10 @@ export function Historia() {
           </p>
 
           <p className="mt-5 leading-relaxed text-texto-suave">
-            No hay planta ni receta industrial. Hay tres recetas que se afinaron
-            a punta de repetirlas, botella de litro, y una etiqueta que dice 100%
-            artesanal porque es exactamente lo que es.
+            Son licores artesanales en el sentido literal: no hay planta ni
+            receta industrial, y ninguno lleva conservantes. Hay tres recetas
+            que se afinaron a punta de repetirlas, botella de litro, y una
+            etiqueta que dice 100% artesanal porque es exactamente lo que es.
           </p>
 
           <p className="mt-5 leading-relaxed text-texto-suave">

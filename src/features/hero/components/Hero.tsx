@@ -82,10 +82,11 @@ export function Hero({ productos }: { productos: Producto[] }) {
               EL h1 DE LA PAGINA. Antes no habia ninguno fuera de la puerta de
               edad, asi que para Google el titular del sitio era "¿Tenés 18
               años o más?". Es el mismo texto de siempre, con el peso de h1:
-              lo que importa es que diga chiliguaro.
+              lo que importa es que diga
+              "licores artesanales", que es la busqueda que se quiere ganar.
             */}
             <h1 className="mt-5 text-balance text-sm font-medium leading-relaxed text-texto">
-              Litros de chiliguaro artesanal, miguelito y sangría.
+              Licores artesanales en litro: chiliguaro, miguelito y sangría.
               <br />
               Hechos con amor en {negocio.ciudad} desde el {negocio.desde}.
             </h1>

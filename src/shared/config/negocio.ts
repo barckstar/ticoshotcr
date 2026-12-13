@@ -21,7 +21,7 @@
 
 export const negocio = {
   nombre: "Ticoshot",
-  tagline: "Litros de chiliguaro, miguelito y sangría. 100% artesanal.",
+  tagline: "Licores artesanales en litro: chiliguaro, miguelito y sangría.",
 
   /**
    * El nombre partido para el titular del hero. Donde cae el corte es decision
