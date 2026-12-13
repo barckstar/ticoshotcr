@@ -176,6 +176,8 @@ depende de ella.
 
 **1–4 hechos el 2026-12-13** con `ticoshot.com` (Squarespace → A `@` 216.198.79.1 y CNAME `www` al de Vercel; `www` y `http` redirigen con 308 al dominio sin `www`). `NEXT_PUBLIC_SITIO_URL` estaba como *Secret* y Vercel no deja editar una `NEXT_PUBLIC_` así: se borró y se creó como *Config*. Squarespace pide el código 2FA para cambiar el DNS (también para el TXT de Search Console).
 
+**5 hecho el 2026-12-13:** propiedad de prefijo de URL `https://ticoshot.com/` en la cuenta de Google **barckstar.lml@gmail.com** (no en info@ de MAS), verificada con el archivo `public/googlefdde6de795c73b0d.html` — **no borrarlo**. Sitemap enviado (al principio sale "No se ha podido obtener", normal en una propiedad nueva) e indexación de `/` solicitada.
+
 El orden importa: si se abre a Google **antes** de fijar el dominio, Google
 indexa el `.vercel.app` y después hay que pelear el duplicado.
 
@@ -191,7 +193,7 @@ indexa el `.vercel.app` y después hay que pelear el duplicado.
 4. [x] `negocio.publicado` → **`true`** en `src/shared/config/negocio.ts`,
        commit a main. Abrir `/robots.txt`: tiene que decir `Allow: /` y traer
        el `Sitemap:`.
-5. [ ] **Google Search Console**: verificar el dominio (registro TXT en el
+5. [x] **Google Search Console**: verificar el dominio (registro TXT en el
        DNS), enviar `sitemap.xml` y pedir indexación de `/`.
 6. [ ] **Ficha de Google Business** con el teléfono 7133 6880 y el dominio;
        el `cid` que dé va a `negocio.google.cid`.
