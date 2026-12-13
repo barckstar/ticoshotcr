@@ -126,6 +126,12 @@ se pueda discutir en vez de creerle a ciegas.
   El dibujo SVG (`Botella.tsx`) no se borró: es el respaldo para cualquier
   sabor nuevo que todavía no tenga foto.
 
+- [ ] **Reimprimir las etiquetas con el 7133 6880.** Las impresas traen el
+      viejo, 8943 9595, y por eso sale en toda foto de producto (incluidas las
+      imágenes de la campaña navideña, `contenido/navidad-2026/`). Cuando
+      lleguen las nuevas, rehacer las fotos de `research/assets/` y correr
+      `scripts/optimizar-fotos.py` otra vez.
+
 - [ ] **Videos originales** de sus reels, para la banda de video que va debajo
       del hero (todavía no construida — ver §6).
 
