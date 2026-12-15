@@ -213,9 +213,14 @@ indexa el `.vercel.app` y después hay que pelear el duplicado.
        tener local visitable y "Destilería" sería falso. Sin local, área de
        servicio San Ramón (Alajuela), teléfono 7133 6880, sitio
        `https://ticoshot.com`, WhatsApp `https://wa.me/50671336880`.
-       **Falta la verificación:** pide la dirección postal del dueño (no se
-       publica) y casi siempre un video. La hace el dueño en
-       business.google.com con esa cuenta. El `cid` sale cuando esté verificada.
+       **Verificación, 2026-12-14:** dirección privada del dueño puesta
+       (no se anota aquí: es privada) y Google la aceptó.
+       **El único método que ofrece es un video**, en UNA sola toma continua:
+       (1) los alrededores, con calles o negocios cercanos; (2) el nombre
+       Ticoshot impreso (etiqueta, volante, tarjeta); (3) el equipo de
+       preparación o algo que pruebe que el negocio es suyo. Se graba desde la
+       app de Google Maps o la de Perfil de Empresa, con la cuenta barckstar.
+       El `cid` sale cuando esté verificada.
 7. [ ] **El dominio en la bio** de Instagram y Facebook.
        FB listo (2026-12-13). **IG, 2026-12-14:** presentación nueva con
        `ticoshot.com` y el teléfono 7133 6880 (antes traía el viejo). **Falta
