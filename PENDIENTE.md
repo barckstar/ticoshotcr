@@ -221,6 +221,10 @@ indexa el `.vercel.app` y después hay que pelear el duplicado.
        preparación o algo que pruebe que el negocio es suyo. Se graba desde la
        app de Google Maps o la de Perfil de Empresa, con la cuenta barckstar.
        El `cid` sale cuando esté verificada.
+       **Perfil completado al 100 %:** descripción (datos confirmados, sin
+       enlaces) y las 4 fotos de sus publicaciones (los tres, Chiliguaro,
+       Miguelito, Sangría). Sin foto de fachada (no hay local). Se saltaron
+       Google Ads y Workspace (pagos). Nada se ve en Google hasta verificar.
 7. [ ] **El dominio en la bio** de Instagram y Facebook.
        FB listo (2026-12-13). **IG, 2026-12-14:** presentación nueva con
        `ticoshot.com` y el teléfono 7133 6880 (antes traía el viejo). **Falta
