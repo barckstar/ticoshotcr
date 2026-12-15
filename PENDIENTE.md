@@ -217,6 +217,10 @@ indexa el `.vercel.app` y después hay que pelear el duplicado.
        publica) y casi siempre un video. La hace el dueño en
        business.google.com con esa cuenta. El `cid` sale cuando esté verificada.
 7. [ ] **El dominio en la bio** de Instagram y Facebook.
+       FB listo (2026-12-13). **IG, 2026-12-14:** presentación nueva con
+       `ticoshot.com` y el teléfono 7133 6880 (antes traía el viejo). **Falta
+       el campo "Sitio web" de IG**, el único enlace que se puede tocar:
+       Instagram solo deja editarlo desde la app del celular.
 - [ ] Auditar **Lighthouse sobre el build de producción**, nunca sobre el dev
       server. Objetivo: >95 en las cuatro categorías.
 
