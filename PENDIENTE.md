@@ -207,6 +207,15 @@ indexa el `.vercel.app` y después hay que pelear el duplicado.
        DNS), enviar `sitemap.xml` y pedir indexación de `/`.
 6. [ ] **Ficha de Google Business** con el teléfono 7133 6880 y el dominio;
        el `cid` que dé va a `negocio.google.cid`.
+       **Creada el 2026-12-14, sin verificar.** No existía ninguna ficha
+       (nada que reclamar). Cuenta **barckstar.lml@gmail.com**, categoría
+       **Fabricante de alcohol** — "Tienda de bebidas alcohólicas" obliga a
+       tener local visitable y "Destilería" sería falso. Sin local, área de
+       servicio San Ramón (Alajuela), teléfono 7133 6880, sitio
+       `https://ticoshot.com`, WhatsApp `https://wa.me/50671336880`.
+       **Falta la verificación:** pide la dirección postal del dueño (no se
+       publica) y casi siempre un video. La hace el dueño en
+       business.google.com con esa cuenta. El `cid` sale cuando esté verificada.
 7. [ ] **El dominio en la bio** de Instagram y Facebook.
 - [ ] Auditar **Lighthouse sobre el build de producción**, nunca sobre el dev
       server. Objetivo: >95 en las cuatro categorías.
