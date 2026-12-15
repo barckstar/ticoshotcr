@@ -51,4 +51,4 @@ Referencia de sus propios posts: "Con este calorcito, unos Ticoshots caen apenas
 - Solo mayores de 18 en cámara y como público
 - Nada de manejar, excesos ni tomar como solución a problemas
 - Aviso de consumo responsable
-- Sin precios inventados: si no hay precio confirmado, "consultá por WhatsApp"
+- Precios confirmados (litro, 2026-12-14): Chiliguaro ₡8 000, Miguelito ₡10 000, Sangría ₡8 000. Nada de descuentos ni promos que el dueño no haya dado

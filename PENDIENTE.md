@@ -10,9 +10,13 @@
 
 ### Precios
 
-`src/shared/data/productos.json` tiene `"precio": null` en los tres.
+**Hecho el 2026-12-14:** Chiliguaro ₡8 000, Miguelito ₡10 000, Sangría ₡8 000
+por litro, tomados del volante que reparten (pasado por Héctor por WhatsApp) y
+puestos por pedido del dueño. Queda abierto lo de medio litro y el descuento por
+combo.
 
-Mientras esté en `null`, y esto es a propósito:
+Lo que sigue explica qué hace el sitio si algún precio vuelve a `null`
+(por ejemplo, un producto nuevo sin precio confirmado):
 
 - la tarjeta dice **"Consultar precio"** y enlaza a WhatsApp,
 - el carrito no suma un total: dice **"A confirmar"**,
@@ -29,9 +33,9 @@ descuido.
 
 **Qué preguntar:**
 
-- [ ] ¿Cuánto vale el litro de Chiliguaro?
-- [ ] ¿Cuánto vale el litro de Miguelito?
-- [ ] ¿Cuánto vale el litro de Sangría?
+- [x] ¿Cuánto vale el litro de Chiliguaro? ₡8 000
+- [x] ¿Cuánto vale el litro de Miguelito? ₡10 000
+- [x] ¿Cuánto vale el litro de Sangría? ₡8 000
 - [ ] ¿Existe medio litro u otra presentación?
 - [ ] ¿Hay descuento por combo de 3? ¿Cuánto?
 
