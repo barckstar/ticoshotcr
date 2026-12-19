@@ -187,6 +187,10 @@ depende de ella.
 **1–4 hechos el 2026-12-13** con `ticoshot.com` (Squarespace → A `@` 216.198.79.1 y CNAME `www` al de Vercel; `www` y `http` redirigen con 308 al dominio sin `www`). `NEXT_PUBLIC_SITIO_URL` estaba como *Secret* y Vercel no deja editar una `NEXT_PUBLIC_` así: se borró y se creó como *Config*. Squarespace pide el código 2FA para cambiar el DNS (también para el TXT de Search Console).
 
 **5 hecho el 2026-12-13:** propiedad de prefijo de URL `https://ticoshot.com/` en la cuenta de Google **barckstar.lml@gmail.com** (no en info@ de MAS), verificada con el archivo `public/googlefdde6de795c73b0d.html` — **no borrarlo**. Sitemap enviado (al principio sale "No se ha podido obtener", normal en una propiedad nueva) e indexación de `/` solicitada.
+**2026-12-18:** creadas `/sangria` y `/miguelito` (SEO por producto). Indexación
+solicitada para las dos y sitemap reenviado: Google descubrió 3 páginas. Revisar
+en 1–2 semanas en Search Console → Páginas que salgan como indexadas, y en
+Rendimiento qué búsquedas ("sangría", "miguelito") empiezan a traer clics.
 
 El orden importa: si se abre a Google **antes** de fijar el dominio, Google
 indexa el `.vercel.app` y después hay que pelear el duplicado.
