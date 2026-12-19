@@ -140,7 +140,10 @@ export default async function PaginaDeProducto({
 
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           {producto.imagen && (
-            <div className="relative aspect-4/5 w-full overflow-hidden rounded-3xl shadow-[0_18px_48px_rgba(150,60,30,0.25)]">
+            <div
+              data-inclinar=""
+              className="relative aspect-4/5 w-full overflow-hidden rounded-3xl shadow-[0_18px_48px_rgba(150,60,30,0.25)]"
+            >
               <Image
                 src={producto.imagen.vertical.src}
                 alt={producto.imagen.vertical.alt}

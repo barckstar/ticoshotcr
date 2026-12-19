@@ -24,14 +24,22 @@ export function Tarjeta({
   children,
   className,
   fondo = "bg-superficie ring-borde",
+  inclinar = false,
 }: {
   children: ReactNode;
   className?: string;
+  /**
+   * Se inclina en 3D siguiendo el cursor (ver Inclinacion.tsx). Apagado por
+   * defecto: en tarjetas que se LEEN o se RELLENAN —un formulario— un bloque
+   * que se mueve mientras uno escribe estorba. Va en las que se miran.
+   */
+  inclinar?: boolean;
   /** Fondo y color del anillo, juntos. Ej: `"bg-acento ring-acento"`. */
   fondo?: string;
 }) {
   return (
     <div
+      data-inclinar={inclinar ? "" : undefined}
       className={[
         "overflow-hidden rounded-3xl ring-1",
         "shadow-[0_2px_20px_rgba(180,90,50,0.07)]",

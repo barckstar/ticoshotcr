@@ -30,7 +30,7 @@ export function Entrega() {
       decorado="entrega"
     >
       <div className="grid gap-7 lg:grid-cols-3">
-        <Tarjeta className="p-7">
+        <Tarjeta inclinar className="p-7">
           <h3 className="font-display text-xl font-bold uppercase tracking-tight text-texto">
             Se trabaja por encargo
           </h3>
@@ -41,7 +41,7 @@ export function Entrega() {
           </p>
         </Tarjeta>
 
-        <Tarjeta className="p-7">
+        <Tarjeta inclinar className="p-7">
           <h3 className="font-display text-xl font-bold uppercase tracking-tight text-texto">
             Retiro o entrega
           </h3>
@@ -52,7 +52,7 @@ export function Entrega() {
           </p>
         </Tarjeta>
 
-        <Tarjeta className="p-7">
+        <Tarjeta inclinar className="p-7">
           <h3 className="font-display text-xl font-bold uppercase tracking-tight text-texto">
             {zonas ? "Dónde llegamos" : "El envío se coordina"}
           </h3>

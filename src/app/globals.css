@@ -357,7 +357,10 @@ body {
   /* La tarjeta se corre y se desvanece mientras se baja. */
   @keyframes card-al-bajar {
     to {
-      transform: translate3d(14vw, -4vh, 0) scale(0.92);
+      /* Ademas de correrse, gira hacia el fondo: se va como una postal que
+         alguien inclina para guardarla, no como un recorte que se desliza. */
+      transform: perspective(1000px) translate3d(14vw, -4vh, 0)
+        rotateX(18deg) rotateY(-16deg) scale(0.92);
       opacity: 0;
     }
   }
@@ -603,19 +606,35 @@ html {
   --revelar-y: 0px;
   --revelar-escala: 1;
   --revelar-retraso: 0s;
+  /*
+    EL 3D. Cada bloque entra girando sobre un eje, no solo deslizandose: el
+    de abajo se levanta como una tarjeta que se pone de pie, los laterales
+    abren como una puerta. El estado final es `transform: none`, asi que en
+    reposo el diseno es exactamente el de siempre — el 3D solo existe
+    mientras entra.
+  */
+  --revelar-giro-x: 0deg;
+  --revelar-giro-y: 0deg;
 }
 
 .revelar-abajo {
   --revelar-y: 28px;
+  --revelar-giro-x: 14deg;
+  transform-origin: 50% 100%;
 }
 .revelar-izquierda {
   --revelar-x: -32px;
+  --revelar-giro-y: 16deg;
+  transform-origin: 0% 50%;
 }
 .revelar-derecha {
   --revelar-x: 32px;
+  --revelar-giro-y: -16deg;
+  transform-origin: 100% 50%;
 }
 .revelar-escala {
   --revelar-escala: 0.94;
+  --revelar-giro-x: 8deg;
 }
 
 /*
@@ -629,7 +648,9 @@ html {
 @media (scripting: enabled) {
   .revelar {
     opacity: 0;
-    transform: translate3d(var(--revelar-x), var(--revelar-y), 0)
+    transform: perspective(1100px)
+      translate3d(var(--revelar-x), var(--revelar-y), 0)
+      rotateX(var(--revelar-giro-x)) rotateY(var(--revelar-giro-y))
       scale(var(--revelar-escala));
     transition:
       opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--revelar-retraso),
@@ -641,9 +662,12 @@ html {
     transform: none;
   }
 
+  /* En cascada cada tarjeta se levanta de su borde de abajo, una tras otra:
+     la fila entra como cartas que se ponen de pie. */
   .revelar-item {
     opacity: 0;
-    transform: translate3d(0, 26px, 0);
+    transform: perspective(1100px) translate3d(0, 26px, 0) rotateX(18deg);
+    transform-origin: 50% 100%;
     transition:
       opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--revelar-retraso),
       transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--revelar-retraso);
@@ -662,7 +686,9 @@ html {
 @keyframes revelar-entrada {
   from {
     opacity: 0;
-    transform: translate3d(var(--revelar-x), var(--revelar-y), 0)
+    transform: perspective(1100px)
+      translate3d(var(--revelar-x), var(--revelar-y), 0)
+      rotateX(var(--revelar-giro-x)) rotateY(var(--revelar-giro-y))
       scale(var(--revelar-escala));
   }
   to {
@@ -674,6 +700,54 @@ html {
 .revelar-inmediato {
   animation: revelar-entrada 0.6s cubic-bezier(0.22, 1, 0.36, 1)
     var(--revelar-retraso) both;
+}
+
+/* ============================================================
+   Inclinacion 3D con el cursor.
+
+   Las variables las escribe Inclinacion.tsx (un solo
+   `pointermove` para todo el sitio); aqui solo se pintan. Sin
+   JavaScript, en tactil o con movimiento reducido las variables
+   no existen y quedan los 0deg: la tarjeta esta plana, que es su
+   diseno de siempre.
+
+   La transformacion base es la identidad A PROPOSITO, no `none`:
+   si el contexto de apilamiento apareciera solo al pasar el
+   cursor, las sombras y el z-index saltarian en ese momento.
+   ============================================================ */
+[data-inclinar] {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--inc-x, 0deg))
+    rotateY(var(--inc-y, 0deg));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mientras sigue al cursor la transicion es corta: larga, la tarjeta iria
+   siempre medio segundo detras de la mano y se sentiria de goma. */
+[data-inclinar][data-inclinando] {
+  transition-duration: 0.15s;
+}
+
+/* El brillo: una luz blanca que sigue al cursor por encima de la tarjeta.
+   Es lo que convence al ojo de que hay una superficie girando y no un
+   rectangulo deformado. Invisible en reposo. */
+[data-inclinar]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--brillo-x, 50%) var(--brillo-y, 50%),
+    rgba(255, 255, 255, 0.28),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+[data-inclinar][data-inclinando]::after {
+  opacity: 1;
 }
 
 /* ============================================================
@@ -733,6 +807,13 @@ html {
   .botella-banda:focus-visible .botella-marco {
     box-shadow: 0 14px 36px rgba(150, 60, 30, 0.3);
     transition: none !important;
+  }
+
+  [data-inclinar] {
+    transform: none !important;
+  }
+  [data-inclinar]::after {
+    display: none;
   }
 
   /* El contenido aparece ya colocado. No basta con acortar la duracion. */

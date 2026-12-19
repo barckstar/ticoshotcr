@@ -371,7 +371,26 @@ La inercia se apaga con `prefers-reduced-motion` **desde JavaScript**: un bucle
 de `requestAnimationFrame` no lo para ninguna regla de CSS. El arrastre sí se
 respeta — lo mueve el dedo, es movimiento pedido.
 
-### `overflow-x: auto` obliga a recortar TAMBIÉN en vertical
+### El 3D es CSS y solo existe en movimiento (dic. 2026)
+
+Pedido del dueño: "animaciones 3D sin modificar mucho el diseño". La regla
+que lo cumple: **en reposo todo está plano, exactamente como antes.** El 3D
+aparece solo mientras algo se mueve.
+
+- **Revelado:** `.revelar` y `.revelar-item` entran con `perspective()` +
+  `rotateX`/`rotateY` (variables `--revelar-giro-*`) y terminan en
+  `transform: none`. Las tarjetas en cascada se levantan desde su borde de abajo.
+- **Inclinación con el cursor:** `Tarjeta inclinar` pone `data-inclinar`;
+  `Inclinacion.tsx` (montado una vez en el layout, un solo `pointermove`
+  delegado) escribe `--inc-x/--inc-y/--brillo-*` y CSS pinta el giro y el
+  brillo. **Solo ratón** y sin movimiento reducido. **Apagado por defecto**: no
+  va en formularios ni en bloques de lectura (el de eventos, el ritual de la
+  página de producto).
+- **Hero:** la tarjeta sale girando hacia el fondo con el scroll (`card-al-bajar`).
+
+Medido con Lighthouse: CLS 0 y el mismo rendimiento que sin el 3D.
+
+
 
 No existe `overflow-x: auto` con `overflow-y: visible`: el CSS computa el
 segundo a `auto`. Así que la tarjeta que crece bajo el cursor salía **cortada

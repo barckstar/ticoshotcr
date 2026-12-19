@@ -25,7 +25,7 @@ export function ServicioBarra({ servicio }: { servicio: Servicio[] }) {
   return (
     <div className="mb-14 grid gap-6 lg:grid-cols-3">
       {servicio.map(({ titulo, texto }) => (
-        <Tarjeta key={titulo} className="p-7">
+        <Tarjeta key={titulo} inclinar className="p-7">
           <h3 className="font-display text-xl font-bold uppercase tracking-tight text-texto">
             {titulo}
           </h3>

@@ -82,7 +82,7 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
       <RevelarCascada className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {productos.map((producto) => (
           <ItemCascada key={producto.id}>
-            <Tarjeta className="flex h-full flex-col">
+            <Tarjeta inclinar className="flex h-full flex-col">
               {/* Filete del color de etiqueta. Es todo el uso que se le da
                   al color del producto: identifica, no decora la seccion. */}
               <div className={`h-1.5 w-full ${filete[producto.color]}`} />

@@ -47,7 +47,7 @@ export function Ritual() {
       <RevelarCascada className="grid gap-7 lg:grid-cols-3">
         {rituales.map((r) => (
           <ItemCascada key={r.producto}>
-            <Tarjeta className="flex h-full flex-col">
+            <Tarjeta inclinar className="flex h-full flex-col">
               <div className={`h-1.5 w-full ${filete[r.producto]}`} />
 
               <div className="flex flex-1 flex-col p-7">

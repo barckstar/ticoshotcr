@@ -104,6 +104,7 @@ export function Resenas() {
           return (
             <ItemCascada key={`${r.autor}-${i}`}>
               <Tarjeta
+                inclinar
                 /* El marcador va sobre el crema del fondo y con borde de
                    trazos: tiene que verse que es un hueco por llenar, no una
                    tarjeta terminada. */

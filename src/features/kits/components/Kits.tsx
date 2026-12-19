@@ -42,7 +42,7 @@ export function Kits({
 
           return (
             <ItemCascada key={kit.id}>
-              <Tarjeta className="flex h-full flex-col">
+              <Tarjeta inclinar className="flex h-full flex-col">
                 {/*
                   Las fotos del kit, en RECORTE CUADRADO y en fila.
 

@@ -9,6 +9,7 @@ import { BarraSocial } from "@/shared/components/layout/BarraSocial";
 import { PuertaEdad } from "@/shared/components/layout/PuertaEdad";
 import { SCRIPT_EDAD } from "@/shared/lib/edad";
 import { ObservadorRevelado } from "@/shared/components/ui/ObservadorRevelado";
+import { Inclinacion } from "@/shared/components/ui/Inclinacion";
 import { CarritoProvider } from "@/shared/lib/carrito";
 import { EtiquetaJsonLd, jsonLdNegocio } from "@/shared/lib/jsonLd";
 import { hayResenasVisibles } from "@/features/resenas/components/Resenas";
@@ -205,6 +206,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             componentes de servidor.
           */}
           <ObservadorRevelado />
+          <Inclinacion />
         </CarritoProvider>
       </body>
     </html>
