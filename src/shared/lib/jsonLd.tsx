@@ -1,4 +1,11 @@
-import type { WithContext, Thing, Organization, Product, FAQPage } from "schema-dts";
+import type {
+  WithContext,
+  Thing,
+  Organization,
+  Product,
+  FAQPage,
+  BreadcrumbList,
+} from "schema-dts";
 import { negocio } from "@/shared/config/negocio";
 import { SITIO_URL } from "@/shared/config/sitio";
 import type { Producto } from "@/shared/types/producto";
@@ -91,11 +98,17 @@ export function jsonLdNegocio(): WithContext<Organization> {
  * en los resultados. Sin oferta el producto se indexa igual, solo que sin
  * precio — que es exactamente la verdad hoy.
  */
-export function jsonLdProducto(producto: Producto): WithContext<Product> {
+export function jsonLdProducto(
+  producto: Producto,
+  /* La pagina propia del producto, si tiene. Con `url` Google sabe cual es LA
+     pagina de ese producto y no la confunde con la portada que lo lista. */
+  ruta?: string | null,
+): WithContext<Product> {
   const base: WithContext<Product> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: `${producto.nombre} Ticoshot`,
+    ...(ruta ? { url: `${SITIO_URL}${ruta}` } : {}),
     description: producto.descripcion,
     brand: { "@type": "Brand", name: negocio.nombre },
     category: "Bebida alcohólica",
@@ -136,6 +149,36 @@ export function jsonLdProducto(producto: Producto): WithContext<Product> {
         : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: negocio.nombre },
     },
+  };
+}
+
+/**
+ * Las migas de pan de una pagina de producto: Ticoshot > Sangría.
+ *
+ * Google las pinta en el resultado EN LUGAR de la URL ("ticoshot.com ›
+ * Sangría"), que se lee mejor y deja claro que hay una tienda detras.
+ */
+export function jsonLdMigas(
+  nombre: string,
+  ruta: string,
+): WithContext<BreadcrumbList> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: negocio.nombre,
+        item: SITIO_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: nombre,
+        item: `${SITIO_URL}${ruta}`,
+      },
+    ],
   };
 }
 

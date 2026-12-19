@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { paginasProducto } from "@/shared/data/paginasProducto";
 import { Logo } from "@/shared/components/ui/Logo";
 import { Contenedor } from "@/shared/components/ui/Contenedor";
 import {
@@ -8,14 +10,14 @@ import {
 import { enlaceWhatsApp, mensajeConsulta, negocio } from "@/shared/config/negocio";
 
 const secciones = [
-  { href: "#productos", texto: "Los tres" },
-  { href: "#kits", texto: "Armá tu hielera" },
-  { href: "#ritual", texto: "Cómo se toma" },
-  { href: "#nosotros", texto: "Quiénes somos" },
-  { href: "#eventos", texto: "Eventos y catering" },
-  { href: "#entrega", texto: "Entregas" },
-  { href: "#resenas", texto: "Reseñas" },
-  { href: "#preguntas", texto: "Preguntas" },
+  { href: "/#productos", texto: "Los tres" },
+  { href: "/#kits", texto: "Armá tu hielera" },
+  { href: "/#ritual", texto: "Cómo se toma" },
+  { href: "/#nosotros", texto: "Quiénes somos" },
+  { href: "/#eventos", texto: "Eventos y catering" },
+  { href: "/#entrega", texto: "Entregas" },
+  { href: "/#resenas", texto: "Reseñas" },
+  { href: "/#preguntas", texto: "Preguntas" },
 ] as const;
 
 /**
@@ -59,14 +61,23 @@ export function Footer({ ocultar = [] }: { ocultar?: readonly string[] }) {
                 El sitio
               </h2>
               <ul className="mt-4 space-y-2.5">
-                {secciones.filter(({ href }) => !ocultar.includes(href)).map(({ href, texto }) => (
+                {[
+                  ...secciones.filter(({ href }) => !ocultar.includes(href)),
+                  /* Las paginas de producto, enlazadas desde TODAS las
+                     paginas: un enlace en el pie es la forma mas barata de
+                     decirle a Google que existen y que importan. */
+                  ...paginasProducto.map((p) => ({
+                    href: `/${p.ruta}`,
+                    texto: p.h1,
+                  })),
+                ].map(({ href, texto }) => (
                   <li key={href}>
-                    <a
+                    <Link
                       href={href}
                       className="text-sm text-white underline-offset-4 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
                       {texto}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

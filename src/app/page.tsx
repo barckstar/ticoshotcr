@@ -9,7 +9,13 @@ import { Historia } from "@/features/historia/components/Historia";
 import { Eventos } from "@/features/eventos/components/Eventos";
 import { Resenas, hayResenasVisibles } from "@/features/resenas/components/Resenas";
 import { Entrega } from "@/features/entrega/components/Entrega";
-import { Faq } from "@/features/faq/components/Faq";
+import { Faq, preguntas } from "@/features/faq/components/Faq";
+import {
+  EtiquetaJsonLd,
+  jsonLdProducto,
+  jsonLdPreguntas,
+} from "@/shared/lib/jsonLd";
+import { rutaDeProducto } from "@/shared/data/paginasProducto";
 import { Playa, UnionSeccion } from "@/shared/components/ui/UnionSeccion";
 import type { Producto } from "@/shared/types/producto";
 
@@ -44,6 +50,11 @@ const productosDeKit: Record<string, Producto[]> = Object.fromEntries(
 export default function Inicio() {
   return (
     <main>
+      {productos.map((p) => (
+        <EtiquetaJsonLd key={p.id} datos={jsonLdProducto(p, rutaDeProducto(p.id))} />
+      ))}
+      <EtiquetaJsonLd datos={jsonLdPreguntas(preguntas)} />
+
       <Hero productos={productos} />
       <Catalogo productos={productos} />
 

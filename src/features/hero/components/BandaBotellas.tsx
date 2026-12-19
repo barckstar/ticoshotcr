@@ -268,6 +268,17 @@ export function BandaBotellas({ productos }: { productos: Producto[] }) {
                   sizes="(max-width: 640px) 152px, 208px"
                   className="object-cover"
                   draggable={false}
+                  /*
+                    La primera copia es lo que se ve al cargar, y su primera
+                    botella es el LCP de la pagina (medido con Lighthouse). Con
+                    el `lazy` por defecto de next/image el navegador esperaba al
+                    layout para pedirla: 420 ms de retraso de carga. La primera
+                    copia va `eager`, y SOLO la primera botella lleva prioridad
+                    alta — subir las tres reparte el ancho de banda entre ellas.
+                    Las otras quince siguen `lazy`: estan fuera de la pantalla.
+                  */
+                  loading={copia === 0 ? "eager" : "lazy"}
+                  fetchPriority={copia === 0 && i === 0 ? "high" : undefined}
                 />
               </div>
             ) : (

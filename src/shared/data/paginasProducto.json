@@ -1,0 +1,16 @@
+[
+  {
+    "producto": "sangria",
+    "ruta": "sangria",
+    "h1": "Sangría artesanal en litro",
+    "tituloSeo": "Sangría artesanal en litro, de San Ramón",
+    "entradilla": "Vino tinto macerado con fruta, en botella de litro. La hacemos a mano en San Ramón de Alajuela desde el 2020. Entregamos en San Ramón, y fuera de ahí lo coordinamos."
+  },
+  {
+    "producto": "miguelito",
+    "ruta": "miguelito",
+    "h1": "Miguelito en litro",
+    "tituloSeo": "Miguelito artesanal en litro: guaro, coco y leche",
+    "entradilla": "Guaro con crema de coco y leche condensada, en botella de litro. Lo hacemos a mano en San Ramón de Alajuela desde el 2020. Entregamos en San Ramón, y fuera de ahí lo coordinamos."
+  }
+]

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/shared/components/ui/Logo";
 import { Contenedor } from "@/shared/components/ui/Contenedor";
@@ -20,11 +21,11 @@ import { enlaceWhatsApp, mensajeConsulta, negocio } from "@/shared/config/negoci
  * lo que uno hace en una pagina unica de todas formas.
  */
 const enlaces = [
-  { href: "#productos", texto: "Los tres" },
-  { href: "#kits", texto: "Hielera" },
-  { href: "#nosotros", texto: "Nosotros" },
-  { href: "#eventos", texto: "Eventos" },
-  { href: "#preguntas", texto: "Preguntas" },
+  { href: "/#productos", texto: "Los tres" },
+  { href: "/#kits", texto: "Hielera" },
+  { href: "/#nosotros", texto: "Nosotros" },
+  { href: "/#eventos", texto: "Eventos" },
+  { href: "/#preguntas", texto: "Preguntas" },
 ] as const;
 
 export function Navbar() {
@@ -49,25 +50,25 @@ export function Navbar() {
           aria-label="Principal"
           className="flex h-16 items-center justify-between gap-4 sm:h-18"
         >
-          <a
-            href="#inicio"
+          <Link
+            href="/#inicio"
             className="flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento"
           >
             <Logo className="h-9 w-auto text-acento" titulo={null} />
             <span className="font-display text-xl font-bold uppercase tracking-tight text-texto">
               {negocio.nombre}
             </span>
-          </a>
+          </Link>
 
           <ul className="hidden items-center gap-7 lg:flex">
             {enlaces.map(({ href, texto }) => (
               <li key={href}>
-                <a
+                <Link
                   href={href}
                   className="font-display text-sm font-semibold uppercase tracking-wide text-texto transition-colors hover:text-acento focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento"
                 >
                   {texto}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -140,13 +141,13 @@ export function Navbar() {
             <ul className="flex flex-col gap-1 border-t border-borde py-4">
               {enlaces.map(({ href, texto }) => (
                 <li key={href}>
-                  <a
+                  <Link
                     href={href}
                     onClick={() => setMenuAbierto(false)}
                     className="block rounded-xl px-3 py-3 font-display text-base font-semibold uppercase tracking-wide text-texto transition-colors hover:bg-superficie-alt hover:text-acento"
                   >
                     {texto}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li className="mt-2 sm:hidden">

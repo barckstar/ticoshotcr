@@ -27,7 +27,7 @@ const RitualSchema = z.object({
   error: z.string().min(1),
 });
 
-const rituales = z.array(RitualSchema).length(3).parse(crudo);
+export const rituales = z.array(RitualSchema).length(3).parse(crudo);
 
 const filete: Record<z.infer<typeof ColorProducto>, string> = {
   chiliguaro: "bg-chiliguaro",

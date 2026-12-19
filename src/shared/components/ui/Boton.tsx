@@ -75,10 +75,9 @@ type BotonEnlaceProps = {
 /**
  * Misma apariencia que Boton, pero navega.
  *
- * El sitio es de UNA sola ruta: aqui todo enlace interno es un ancla (#seccion)
- * o un enlace externo (WhatsApp, redes). Por eso se usa <a> y no <Link>: no hay
- * navegacion de cliente que prefetchear, y next/link sobre un ancla de la misma
- * pagina no aporta nada.
+ * Se usa para enlaces EXTERNOS (WhatsApp, redes) y anclas de la misma pagina,
+ * por eso es un <a>. Los enlaces a otra ruta del sitio (/sangria, /miguelito)
+ * van con next/link, no con esto.
  */
 export function BotonEnlace({
   href,

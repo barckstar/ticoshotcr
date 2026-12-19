@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Outfit, Inter } from "next/font/google";
 import { negocio } from "@/shared/config/negocio";
 import { SITIO_URL } from "@/shared/config/sitio";
-import { productos, idsDeProductos } from "@/shared/data/productos";
+import { idsDeProductos } from "@/shared/data/productos";
 import { Navbar } from "@/shared/components/layout/Navbar";
 import { Footer } from "@/shared/components/layout/Footer";
 import { BarraSocial } from "@/shared/components/layout/BarraSocial";
@@ -10,13 +10,7 @@ import { PuertaEdad } from "@/shared/components/layout/PuertaEdad";
 import { SCRIPT_EDAD } from "@/shared/lib/edad";
 import { ObservadorRevelado } from "@/shared/components/ui/ObservadorRevelado";
 import { CarritoProvider } from "@/shared/lib/carrito";
-import {
-  EtiquetaJsonLd,
-  jsonLdNegocio,
-  jsonLdProducto,
-  jsonLdPreguntas,
-} from "@/shared/lib/jsonLd";
-import { preguntas } from "@/features/faq/components/Faq";
+import { EtiquetaJsonLd, jsonLdNegocio } from "@/shared/lib/jsonLd";
 import { hayResenasVisibles } from "@/features/resenas/components/Resenas";
 import { CarritoUI } from "./CarritoUI";
 import "./globals.css";
@@ -181,12 +175,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_EDAD }} />
       </head>
       <body className="flex min-h-full flex-col">
-        {/* Datos estructurados. TODO sale de negocio.ts: nada inventado. */}
+        {/* Datos estructurados. TODO sale de negocio.ts: nada inventado.
+            Aqui va SOLO el negocio, que es el mismo en todas las paginas. Los
+            productos y las preguntas los declara cada pagina: en el layout
+            salian en /sangria tambien, y Google veria tres productos en la
+            pagina de uno. */}
         <EtiquetaJsonLd datos={jsonLdNegocio()} />
-        {productos.map((p) => (
-          <EtiquetaJsonLd key={p.id} datos={jsonLdProducto(p)} />
-        ))}
-        <EtiquetaJsonLd datos={jsonLdPreguntas(preguntas)} />
 
         {/*
           El ancla del respaldo sin JavaScript de la puerta de edad. Es hermano
@@ -202,7 +196,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <BarraSocial />
           {children}
-          <Footer ocultar={hayResenasVisibles ? [] : ["#resenas"]} />
+          <Footer ocultar={hayResenasVisibles ? [] : ["/#resenas"]} />
           <CarritoUI />
 
           {/*

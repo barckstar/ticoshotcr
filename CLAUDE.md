@@ -47,10 +47,24 @@ reglas que mandan sobre todo lo demás:
 - **Vitest** sobre la lógica pura
 - Deploy en **Vercel**
 
-## Navegación — UNA sola ruta
+## Navegación — la portada y una página por producto
 
-`/` con nueve secciones ancladas. El carrito y el checkout son **drawers**,
-nunca páginas.
+`/` con nueve secciones ancladas, más **`/sangria` y `/miguelito`** (dic. 2026,
+decisión del dueño). El carrito y el checkout siguen siendo **drawers**, nunca
+páginas.
+
+Las páginas de producto existen **por SEO**: Google posiciona URLs, no
+secciones, y con todo en `/` la portada intentaba ganar a la vez "licores
+artesanales", "sangría" y "miguelito". Salen de
+`shared/data/paginasProducto.json` (`app/[producto]/page.tsx`,
+`dynamicParams = false`: cualquier otra ruta es 404). **El chiliguaro no tiene
+página a propósito**: es marca registrada de otro y no se empuja esa palabra
+hasta resolver el nombre.
+
+Por haber varias rutas, **los enlaces del menú y del pie son `/#seccion`**, no
+`#seccion` (desde `/sangria`, `#productos` no lleva a ningún lado), y los
+internos van con `<Link>`. El JSON-LD de productos y preguntas vive en cada
+página, no en el layout: ahí salía repetido en todas.
 
 | # | Sección | `id` | Feature |
 |---|---|---|---|
@@ -611,6 +625,8 @@ npm run lint
 ## Estado
 
 Build ✓ · 80 pruebas ✓ · lint ✓ · cero violaciones de arquitectura.
+
+**Lighthouse (build local, dic. 2026):** accesibilidad, buenas prácticas y SEO 100. Rendimiento: `/sangria` 99; la portada ~79 por TBT, que NO es JavaScript — la traza muestra el hilo principal esperando a la GPU (olas animadas, degradados, sombras del hero; 0,2 ms de CPU en una tarea de 308 ms). La primera botella de la banda es el LCP: va `eager` + `fetchPriority="high"`.
 
 **Publicado el 2026-12-13 en https://ticoshot.com** (decisión del dueño, dic.
 2026): `negocio.publicado` → `true` después de fijar `NEXT_PUBLIC_SITIO_URL`.

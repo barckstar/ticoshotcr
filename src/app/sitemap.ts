@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITIO_URL } from "@/shared/config/sitio";
+import { paginasProducto } from "@/shared/data/paginasProducto";
 
 /**
  * El sitemap de un sitio de UNA sola ruta.
@@ -17,5 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    /* Las paginas de producto SI son URLs distintas, y son las que tienen que
+       ganar "sangría" y "miguelito": van todas. */
+    ...paginasProducto.map((p) => ({
+      url: `${SITIO_URL}/${p.ruta}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { Seccion } from "@/shared/components/ui/Seccion";
 import { Tarjeta } from "@/shared/components/ui/Tarjeta";
@@ -6,6 +7,7 @@ import { IconoFrio } from "@/shared/components/ui/Iconos";
 import { RevelarCascada, ItemCascada } from "@/shared/components/ui/Revelar";
 import { formatoColones } from "@/shared/lib/formatoColones";
 import { enlaceWhatsApp, negocio } from "@/shared/config/negocio";
+import { paginasProducto } from "@/shared/data/paginasProducto";
 import type { ColorProducto, Producto } from "@/shared/types/producto";
 import { BotonAgregar } from "./BotonAgregar";
 
@@ -142,6 +144,21 @@ export function Catalogo({ productos }: { productos: Producto[] }) {
                 <p className="mt-4 text-sm leading-relaxed text-texto">
                   {producto.descripcion}
                 </p>
+
+                {/* El enlace a su pagina propia, si la tiene. Es como Google
+                    llega a /sangria y /miguelito desde la portada, y el texto
+                    del enlace le dice de que trata esa pagina. */}
+                {paginasProducto
+                  .filter((pg) => pg.producto === producto.id)
+                  .map((pg) => (
+                    <Link
+                      key={pg.ruta}
+                      href={`/${pg.ruta}`}
+                      className="mt-3 inline-block text-sm font-semibold text-acento underline decoration-2 underline-offset-4 hover:text-acento-alt"
+                    >
+                      {pg.h1} →
+                    </Link>
+                  ))}
 
                 <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
                   {producto.notas.map((nota) => (
